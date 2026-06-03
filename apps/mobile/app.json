@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Garden Care Flow",
+    "slug": "garden-care-flow",
+    "scheme": "gardencareflow",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "backgroundColor": "#15803d"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.gardencareflow.app"
+    },
+    "android": {
+      "package": "com.gardencareflow.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": ["expo-router", "expo-secure-store", "expo-notifications"],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
