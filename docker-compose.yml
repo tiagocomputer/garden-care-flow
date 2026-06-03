@@ -1,0 +1,22 @@
+# Sobe um PostgreSQL local para a API.
+#   docker compose up -d
+services:
+  db:
+    image: postgres:16
+    container_name: gcf-postgres
+    environment:
+      POSTGRES_DB: gardencareflow
+      POSTGRES_USER: garden
+      POSTGRES_PASSWORD: garden
+    ports:
+      - '5432:5432'
+    volumes:
+      - gcf_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U garden -d gardencareflow']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  gcf_pgdata:
