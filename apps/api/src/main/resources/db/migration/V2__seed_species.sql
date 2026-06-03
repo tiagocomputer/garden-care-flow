@@ -1,0 +1,55 @@
+-- Catálogo inicial de espécies (hortaliças e ervas comuns no Brasil).
+
+insert into plant_species (id, common_name, scientific_name, ideal_soil_type, ph_min, ph_max,
+                           planting_depth_cm, spacing_cm, waterings_per_week, avg_germination_days,
+                           avg_harvest_days, needs_transplant, transplant_offset_days,
+                           transplant_instructions, pest_tips, fertilizing_tips, soil_preparation_steps,
+                           created_at, updated_at)
+values
+('11111111-1111-1111-1111-111111111111', 'Alface', 'Lactuca sativa',
+ 'Solo leve, fértil e bem drenado', 6.0, 6.8, 0.5, 25, 5, 7, 45, true, 25,
+ 'Transplante quando a muda tiver 4 folhas definitivas (cerca de 3-4 semanas). Regue antes e após o transplante.',
+ 'Atenção a pulgões e lesmas. Use calda de sabão neutro e barreiras físicas contra lesmas.',
+ 'Adube com composto orgânico na cova e faça cobertura com húmus a cada 15 dias.',
+ 'Afofe o solo a 20 cm de profundidade. Incorpore composto orgânico bem curtido. Corrija o pH com calcário se necessário e nivele o canteiro.',
+ now(), now()),
+
+('22222222-2222-2222-2222-222222222222', 'Coentro', 'Coriandrum sativum',
+ 'Solo fértil, leve e bem drenado', 6.0, 6.8, 1.0, 15, 4, 10, 50, false, null,
+ null,
+ 'Pode sofrer com pulgões e oídio. Mantenha boa ventilação entre as plantas.',
+ 'Adubação leve com composto orgânico; evite excesso de nitrogênio para não pendoar.',
+ 'Solte o solo a 15 cm, retire torrões e pedras, incorpore composto e mantenha úmido até a germinação.',
+ now(), now()),
+
+('33333333-3333-3333-3333-333333333333', 'Tomate', 'Solanum lycopersicum',
+ 'Solo profundo, rico em matéria orgânica e bem drenado', 5.5, 6.8, 1.0, 50, 4, 7, 100, true, 28,
+ 'Transplante as mudas com 10-15 cm e 4-5 folhas. Enterre parte do caule para reforçar as raízes. Tutore em seguida.',
+ 'Cuidado com a traça-do-tomateiro, mosca-branca e requeima. Inspecione folhas semanalmente.',
+ 'Rico em potássio e cálcio na frutificação. Adube a cada 20 dias e evite excesso de nitrogênio.',
+ 'Cave 30 cm, incorpore composto curtido e farinha de osso. Corrija o pH e prepare covas espaçadas para o tutoramento.',
+ now(), now()),
+
+('44444444-4444-4444-4444-444444444444', 'Rúcula', 'Eruca sativa',
+ 'Solo fértil, úmido e bem drenado', 6.0, 6.8, 0.5, 15, 4, 7, 40, false, null,
+ null,
+ 'Vulnerável a pulgões e larvas. Telado fino ajuda no controle.',
+ 'Adubação leve com composto orgânico a cada 15 dias.',
+ 'Afofe o solo a 15 cm, incorpore composto e nivele o canteiro mantendo a umidade.',
+ now(), now()),
+
+('55555555-5555-5555-5555-555555555555', 'Cenoura', 'Daucus carota',
+ 'Solo solto, profundo e sem pedras', 5.5, 6.8, 1.0, 8, 3, 14, 80, false, null,
+ null,
+ 'Atenção à mosca-da-cenoura e nematoides. Faça rotação de culturas.',
+ 'Evite esterco fresco (causa raízes bifurcadas). Use composto bem curtido e potássio.',
+ 'Revolva o solo a 30 cm, retire pedras e torrões para não deformar a raiz. Incorpore composto curtido e nivele bem.',
+ now(), now()),
+
+('66666666-6666-6666-6666-666666666666', 'Manjericão', 'Ocimum basilicum',
+ 'Solo fértil, leve e bem drenado', 6.0, 7.0, 0.5, 30, 4, 8, 60, true, 30,
+ 'Transplante quando a muda tiver 4-6 folhas (cerca de 4 semanas). Faça em dia nublado ou no fim da tarde.',
+ 'Pode atrair pulgões e ácaros. Pulverize água nas folhas e use calda de alho preventivamente.',
+ 'Adube com composto orgânico mensalmente; belisque as pontas para estimular a ramificação.',
+ 'Solte o solo a 20 cm, incorpore composto orgânico e garanta boa drenagem. Escolha local com bastante sol.',
+ now(), now());
