@@ -31,35 +31,40 @@ export function LanguageToggle() {
     <div className="lang-menu" ref={wrapperRef}>
       <button
         type="button"
-        className="icon-btn"
+        className="icon-btn lang-trigger"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={t.preferences.language}
-        title={t.preferences.language}
       >
-        <span aria-hidden>{LOCALE_FLAGS[locale]}</span>
-        <span>{locale.toUpperCase()}</span>
+        <span aria-hidden className="lang-flag">{LOCALE_FLAGS[locale]}</span>
+        <span className="lang-name">{LOCALE_LABELS[locale]}</span>
+        <span aria-hidden className="lang-caret">▾</span>
       </button>
       {open && (
-        <div className="lang-list" role="listbox">
-          {LOCALES.map((code) => (
-            <button
-              key={code}
-              type="button"
-              role="option"
-              aria-current={code === locale}
-              className="lang-item"
-              onClick={() => {
-                setLocale(code as Locale);
-                setOpen(false);
-              }}
-            >
-              <span aria-hidden>{LOCALE_FLAGS[code]}</span>
-              <span>{LOCALE_LABELS[code]}</span>
-              {code === locale && <span className="lang-check" aria-hidden>✓</span>}
-            </button>
-          ))}
+        <div className="lang-list" role="listbox" aria-label={t.preferences.language}>
+          {LOCALES.map((code) => {
+            const active = code === locale;
+            return (
+              <button
+                key={code}
+                type="button"
+                role="option"
+                aria-selected={active}
+                aria-current={active}
+                className="lang-item"
+                onClick={() => {
+                  setLocale(code as Locale);
+                  setOpen(false);
+                }}
+              >
+                <span aria-hidden className="lang-flag">{LOCALE_FLAGS[code]}</span>
+                <span className="lang-item-name">{LOCALE_LABELS[code]}</span>
+                <span className="lang-item-code">{code.toUpperCase()}</span>
+                {active && <span className="lang-check" aria-hidden>✓</span>}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
