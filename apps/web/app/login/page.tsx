@@ -3,15 +3,15 @@
 import { LoginForm } from '@/components/LoginForm';
 import { useAuth } from '@/lib/auth';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { Suspense, useEffect } from 'react';
 
-export default function LoginPage() {
+function LoginPageInner() {
   const { user, loading } = useAuth();
   const router = useRouter();
 
   useEffect(() => {
     if (!loading && user) {
-      router.replace('/');
+      router.replace('/dashboard');
     }
   }, [user, loading, router]);
 
@@ -19,4 +19,13 @@ export default function LoginPage() {
     return null;
   }
   return <LoginForm />;
+}
+
+export default function LoginPage() {
+  // <LoginForm /> usa useSearchParams; precisa de Suspense no App Router.
+  return (
+    <Suspense fallback={null}>
+      <LoginPageInner />
+    </Suspense>
+  );
 }

@@ -2,13 +2,15 @@
 
 import { useAuth } from '@/lib/auth';
 import { ApiError } from '@garden/api-client';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useState } from 'react';
 
 export function LoginForm() {
   const { login, register } = useAuth();
   const router = useRouter();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const searchParams = useSearchParams();
+  const initialMode = searchParams.get('mode') === 'register' ? 'register' : 'login';
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,7 +28,7 @@ export function LoginForm() {
       } else {
         await login({ email, password });
       }
-      router.replace('/');
+      router.replace('/dashboard');
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Algo deu errado. Tente novamente.');
     } finally {
@@ -38,7 +40,7 @@ export function LoginForm() {
     <div className="auth-wrap">
       <div className="card auth-card">
         <div className="center">
-          <h1 style={{ color: 'var(--green-700)', marginBottom: 4 }}>🌱 Garden Care Flow</h1>
+          <h1 style={{ color: 'var(--brand)', marginBottom: 4 }}>🌱 Garden Care Flow</h1>
           <p className="muted" style={{ marginTop: 0 }}>
             {mode === 'login' ? 'Entre para cuidar da sua horta' : 'Crie sua conta'}
           </p>
@@ -81,7 +83,7 @@ export function LoginForm() {
 
           {error && <p className="error">{error}</p>}
 
-          <button className="btn" type="submit" disabled={submitting} style={{ width: '100%', marginTop: 16, justifyContent: 'center' }}>
+          <button className="btn" type="submit" disabled={submitting} style={{ width: '100%', marginTop: 16 }}>
             {submitting ? 'Aguarde…' : mode === 'login' ? 'Entrar' : 'Cadastrar'}
           </button>
         </form>
@@ -98,6 +100,10 @@ export function LoginForm() {
           >
             {mode === 'login' ? 'Cadastre-se' : 'Entrar'}
           </a>
+        </p>
+
+        <p className="center" style={{ marginTop: 8, fontSize: 13 }}>
+          <a href="/">← Voltar à home</a>
         </p>
       </div>
     </div>
