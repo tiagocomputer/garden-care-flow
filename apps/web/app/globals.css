@@ -312,10 +312,7 @@ label {
 }
 .lang-trigger {
   padding-right: 8px;
-}
-.lang-flag {
-  font-size: 16px;
-  line-height: 1;
+  gap: 8px;
 }
 .lang-name {
   font-weight: 600;

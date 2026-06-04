@@ -1,7 +1,8 @@
 'use client';
 
+import { Flag } from '@/components/Flag';
 import { useI18n } from '@/lib/i18n';
-import { LOCALES, LOCALE_FLAGS, LOCALE_LABELS, type Locale } from '@/lib/translations';
+import { LOCALES, LOCALE_LABELS, type Locale } from '@/lib/translations';
 import { useEffect, useRef, useState } from 'react';
 
 export function LanguageToggle() {
@@ -37,7 +38,7 @@ export function LanguageToggle() {
         aria-expanded={open}
         aria-label={t.preferences.language}
       >
-        <span aria-hidden className="lang-flag">{LOCALE_FLAGS[locale]}</span>
+        <Flag locale={locale} size={20} />
         <span className="lang-name">{LOCALE_LABELS[locale]}</span>
         <span aria-hidden className="lang-caret">▾</span>
       </button>
@@ -58,7 +59,7 @@ export function LanguageToggle() {
                   setOpen(false);
                 }}
               >
-                <span aria-hidden className="lang-flag">{LOCALE_FLAGS[code]}</span>
+                <Flag locale={code} size={20} />
                 <span className="lang-item-name">{LOCALE_LABELS[code]}</span>
                 <span className="lang-item-code">{code.toUpperCase()}</span>
                 {active && <span className="lang-check" aria-hidden>✓</span>}
